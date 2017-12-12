@@ -14,4 +14,7 @@ Welcome to the 2017-12-angular-workshop-neuss wiki!
         this.navIsOpen = false;
       });
   }
+  toggle() {
+    this.navIsOpen = !this.navIsOpen;
+  }
 ```
