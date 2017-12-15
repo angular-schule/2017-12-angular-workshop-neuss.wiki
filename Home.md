@@ -20,6 +20,31 @@ authorize() {
 
   window.location = url;
 }
+
+
+handleAuthentication() {
+  this.route.fragment.pipe(
+    filter(e => !!e),
+    map(fragment => new URLSearchParams(fragment).get('access_token'))
+  ).subscribe(token => {
+      console.log('Token:', token);
+      localStorage.setItem('access_token', token);
+      window.location.hash = '';
+    });
+}
+
+logout() {
+  localStorage.removeItem('access_token');
+  this.router.navigate(['/']);
+}
+
+getToken(): string {
+  return localStorage.getItem('access_token');
+}
+
+get isAuthenticated() {
+  return !!this.getToken();
+}
 ```
 
 
